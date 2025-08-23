@@ -8,7 +8,7 @@ while desire:
     print("\nWelcome to the Number Guessing Game! \nI'm thinking of a number between 1 and 20. \nYou have 5 chances to guess the correct number.")
     print("\nPlease select the difficulty level:\n1. Easy (10 chances)\n2. Medium (5 chances)\n3. Hard (3 chances)")
     user_difficulty = int(input("\nEnter Your Choice: "))
-    computer_num = random.randint(1, 20)
+    computer_num = random.randint(1, 100)
     while tries == 0:
         match user_difficulty:
             case 1:
@@ -34,6 +34,10 @@ while desire:
             win = True
             print(f"Congratulations! You guessed the correct number in {attempts} attempts")
             break
+        elif computer_num > guess:
+            print(f"Incorrect! The number is greater than {guess}.")
+        elif computer_num < guess:
+            print(f"Incorrect! The number is less than {guess}.")
         attempts += 1
         tries -= 1
 
